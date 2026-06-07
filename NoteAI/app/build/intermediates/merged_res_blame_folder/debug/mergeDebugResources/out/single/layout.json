@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\item_tag.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\item_tag.xml"
+    },
+    {
+        "merged": "com.noteai.app-mergeDebugResources-56:/layout/fragment_note_edit.xml",
+        "source": "com.noteai.app-main-59:/layout/fragment_note_edit.xml"
+    },
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\fragment_tag_manage.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\fragment_tag_manage.xml"
+    },
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\fragment_note_edit.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\fragment_note_edit.xml"
+    },
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\item_note.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\item_note.xml"
+    },
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\fragment_markdown_preview.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\fragment_markdown_preview.xml"
+    },
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\fragment_search.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\fragment_search.xml"
+    },
+    {
+        "merged": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-mergeDebugResources-56:\\layout\\fragment_note_list.xml",
+        "source": "C:\\Users\\ASUS\\.gradle\\daemon\\8.9\\com.noteai.app-main-59:\\layout\\fragment_note_list.xml"
+    }
+]

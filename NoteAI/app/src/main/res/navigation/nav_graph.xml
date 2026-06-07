@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_notes">
+
+    <fragment
+        android:id="@+id/navigation_notes"
+        android:name="com.noteai.app.ui.note.NoteListFragment"
+        android:label="@string/tab_notes" />
+
+    <fragment
+        android:id="@+id/navigation_note_edit"
+        android:name="com.noteai.app.ui.note.NoteEditFragment"
+        android:label="@string/edit_note" />
+
+    <fragment
+        android:id="@+id/navigation_markdown_preview"
+        android:name="com.noteai.app.ui.note.MarkdownPreviewFragment"
+        android:label="@string/preview" />
+
+    <fragment
+        android:id="@+id/navigation_tags"
+        android:name="com.noteai.app.ui.tag.TagManageFragment"
+        android:label="@string/tab_tags" />
+
+    <fragment
+        android:id="@+id/navigation_search"
+        android:name="com.noteai.app.ui.search.SearchFragment"
+        android:label="@string/tab_search" />
+
+</navigation>

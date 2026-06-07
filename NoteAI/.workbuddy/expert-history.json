@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "sessions": {
+    "e8634bcebcc141b8bd45f023f7790d97": [
+      {
+        "expertId": "SeniorDeveloper",
+        "name": "吴八哥",
+        "profession": "高级开发工程师",
+        "avatarUrl": "https://acc-1258344699.cos.accelerate.myqcloud.com/workbuddy/experts/avatars/02-Engineering/SeniorDeveloper/SeniorDeveloper.png",
+        "promptUrl": "https://acc-1258344699.cos.accelerate.myqcloud.com/workbuddy/experts/experts/02-Engineering/SeniorDeveloper/SeniorDeveloper_zh.md",
+        "usedAt": 1780721414740,
+        "industryId": "02-Engineering"
+      }
+    ]
+  },
+  "lastUpdated": 1780744236525
+}

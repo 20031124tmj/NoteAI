@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">NoteAI</string>
+    <string name="add_note">新建笔记</string>
+    <string name="edit_note">编辑笔记</string>
+    <string name="create_tag">新建标签</string>
+    <string name="edit_tag">编辑标签</string>
+    <string name="hint_title">标题</string>
+    <string name="hint_content">内容</string>
+    <string name="hint_content_markdown">支持 Markdown 语法</string>
+    <string name="hint_tag_name">标签名称</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="confirm_delete">确认删除</string>
+    <string name="confirm_delete_notes_message">确定要删除选中的 %1$d 条笔记吗？</string>
+    <string name="confirm_delete_tags_message">确定要删除选中的 %1$d 个标签吗？</string>
+    <string name="no_notes">暂无笔记，点击 + 创建</string>
+    <string name="no_tags">暂无标签，点击 + 创建</string>
+    <string name="no_search_results">未找到匹配结果</string>
+    <string name="search_hint">搜索笔记或标签…</string>
+    <string name="matching_tags">匹配标签</string>
+    <string name="tags">标签</string>
+    <string name="error_title_empty">标题不能为空</string>
+    <string name="tab_notes">笔记</string>
+    <string name="tab_tags">标签</string>
+    <string name="tab_search">搜索</string>
+    <string name="preview">预览</string>
+    <string name="edit_mode">编辑</string>
+    <string name="preview_mode">预览</string>
+    <string name="searching">搜索中…</string>
+    <string name="fts_search_hint">输入关键词搜索笔记和标签</string>
+    <string name="confirm_delete_note_message">确定要删除这条笔记吗？</string>
+    <string name="note_deleted">笔记已删除</string>
+    <string name="undo">撤销</string>
+    <string name="image_save_failed">图片保存失败</string>
+</resources>
