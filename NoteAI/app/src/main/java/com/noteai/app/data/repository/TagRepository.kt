@@ -16,6 +16,8 @@ class TagRepository(private val tagDao: TagDao) {
 
     suspend fun getTagById(id: Long): Tag? = tagDao.getTagById(id)?.toModel()
 
+    suspend fun getTagByName(name: String): Tag? = tagDao.getTagByName(name)?.toModel()
+
     fun searchTags(query: String): Flow<List<Tag>> {
         return tagDao.searchTags(query).map { entities -> entities.map { it.toModel() } }
     }

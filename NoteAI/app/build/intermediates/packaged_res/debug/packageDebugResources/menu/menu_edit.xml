@@ -3,6 +3,36 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/action_ai_menu"
+        android:title="@string/ai_assistant"
+        app:showAsAction="ifRoom"
+        android:icon="@android:drawable/ic_menu_crop">
+
+        <menu>
+            <item
+                android:id="@+id/action_ai_summarize"
+                android:title="@string/ai_summarize" />
+
+            <item
+                android:id="@+id/action_ai_polish"
+                android:title="@string/ai_polish" />
+
+            <item
+                android:id="@+id/action_ai_tags"
+                android:title="@string/ai_generate_tags" />
+
+            <item
+                android:id="@+id/action_ai_fix"
+                android:title="@string/ai_fix_errors" />
+
+            <item
+                android:id="@+id/action_ai_settings"
+                android:title="@string/ai_settings" />
+        </menu>
+
+    </item>
+
+    <item
         android:id="@+id/action_delete"
         android:title="@string/delete"
         android:icon="@android:drawable/ic_menu_delete"

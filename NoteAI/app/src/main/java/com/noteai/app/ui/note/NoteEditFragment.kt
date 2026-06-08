@@ -15,8 +15,12 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.noteai.app.R
+import com.noteai.app.data.ai.AiService
+import com.noteai.app.data.preferences.AiPreferences
 import com.noteai.app.databinding.FragmentNoteEditBinding
 import com.noteai.app.ui.adapter.TagChipAdapter
+import com.noteai.app.ui.ai.AiResultDialog
+import com.noteai.app.ui.ai.AiViewModel
 import com.noteai.app.ui.widget.ImagePasteEditText
 import com.noteai.app.util.ImageStorageHelper
 import com.noteai.app.util.MarkwonHelper
@@ -34,6 +38,7 @@ class NoteEditFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: NoteEditViewModel by viewModels()
+    private val aiViewModel: AiViewModel by viewModels()
     private lateinit var tagChipAdapter: TagChipAdapter
     private var isPreviewMode = false
 
@@ -51,6 +56,7 @@ class NoteEditFragment : Fragment() {
         setupViews()
         setupTagChips()
         setupEditPreviewToggle()
+        setupImagePaste()
         observeViewModel()
 
         val noteId = arguments?.getLong("noteId", 0L) ?: 0L
@@ -78,23 +84,100 @@ class NoteEditFragment : Fragment() {
                     showDeleteConfirmDialog()
                     true
                 }
+                R.id.action_ai_summarize -> {
+                    executeAiAction(AiService.ActionType.SUMMARIZE)
+                    true
+                }
+                R.id.action_ai_polish -> {
+                    executeAiAction(AiService.ActionType.POLISH)
+                    true
+                }
+                R.id.action_ai_tags -> {
+                    executeAiAction(AiService.ActionType.GENERATE_TAGS)
+                    true
+                }
+                R.id.action_ai_fix -> {
+                    executeAiAction(AiService.ActionType.FIX_ERRORS)
+                    true
+                }
+                R.id.action_ai_settings -> {
+                    findNavController().navigate(R.id.navigation_ai_settings)
+                    true
+                }
                 else -> false
             }
         }
 
         // 新建笔记时隐藏删除按钮
         updateDeleteMenuVisibility()
+    }
 
-        // 配置图片粘贴
-        setupImagePaste()
+    // ─── AI 功能 ───
+
+    private fun executeAiAction(actionType: AiService.ActionType) {
+        val content = binding.editContent.text.toString().trim()
+        if (content.isBlank()) {
+            Toast.makeText(requireContext(), R.string.ai_content_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!AiPreferences.isConfigured(requireContext())) {
+            // 未配置，跳转设置页
+            Toast.makeText(requireContext(), R.string.ai_not_configured, Toast.LENGTH_LONG).show()
+            findNavController().navigate(R.id.navigation_ai_settings)
+            return
+        }
+
+        // 重置状态并发起请求
+        aiViewModel.resetState()
+        aiViewModel.executeAction(actionType, content)
+
+        // 展示结果对话框
+        val dialog = AiResultDialog.newInstance(actionType)
+        dialog.onApplyResult = { result, type ->
+            applyAiResult(result, type)
+        }
+        dialog.show(childFragmentManager, "ai_result")
     }
 
     /**
-     * 配置图片粘贴功能
-     * 当用户在编辑区粘贴图片时：
-     * 1. 将图片保存到内部存储
-     * 2. 在光标位置插入 Markdown 图片语法
+     * 应用 AI 结果到编辑区
      */
+    private fun applyAiResult(result: String, actionType: AiService.ActionType) {
+        when (actionType) {
+            AiService.ActionType.SUMMARIZE -> {
+                // 摘要追加到文末
+                val current = binding.editContent.text.toString()
+                val newContent = "$current\n\n---\n**AI 摘要**\n$result"
+                binding.editContent.setText(newContent)
+            }
+            AiService.ActionType.POLISH -> {
+                // 润色替换正文
+                binding.editContent.setText(result)
+            }
+            AiService.ActionType.FIX_ERRORS -> {
+                // 纠错：去除标注标记，只保留修正后的内容
+                val cleaned = result
+                    .replace(Regex("~~([^~]+)~~→\\*\\*([^*]+)\\*\\*"), "$2")
+                    .replace(Regex("~~([^~]+)~~"), "") // 兜底：无修正词的删除线
+                    .replace(Regex("\\*\\*([^*]+)\\*\\*"), "$1") // 兜底：残留的加粗
+                binding.editContent.setText(cleaned)
+            }
+            AiService.ActionType.GENERATE_TAGS -> {
+                // AI 标签自动保存到数据库
+                viewModel.applyAiTags(result) { addedCount ->
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.ai_tags_applied, addedCount),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    // ─── 图片粘贴 ───
+
     private fun setupImagePaste() {
         binding.editContent.onImagePasted = { source ->
             viewLifecycleOwner.lifecycleScope.launch {
@@ -117,9 +200,6 @@ class NoteEditFragment : Fragment() {
         }
     }
 
-    /**
-     * 在光标位置插入 Markdown 图片语法
-     */
     private fun insertImageMarkdown(relativePath: String) {
         val editText = binding.editContent
         val markdown = "![]($relativePath)"
@@ -130,13 +210,14 @@ class NoteEditFragment : Fragment() {
 
         if (start >= 0 && end >= 0) {
             editable.replace(start, end, markdown)
-            // 将光标移到图片语法后方
             editText.setSelection(start + markdown.length)
         } else {
             editable.append(markdown)
             editText.setSelection(editable.length)
         }
     }
+
+    // ─── 删除功能 ───
 
     private fun updateDeleteMenuVisibility() {
         val deleteItem = binding.toolbarEdit.menu.findItem(R.id.action_delete)
@@ -160,6 +241,8 @@ class NoteEditFragment : Fragment() {
         }
     }
 
+    // ─── 标签 ───
+
     private fun setupTagChips() {
         tagChipAdapter = TagChipAdapter { tagId ->
             viewModel.toggleTagSelection(tagId)
@@ -169,6 +252,8 @@ class NoteEditFragment : Fragment() {
             layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         }
     }
+
+    // ─── 编辑/预览切换 ───
 
     private fun setupEditPreviewToggle() {
         binding.toggleEditPreview.addOnButtonCheckedListener { _, checkedId, isChecked ->
@@ -193,19 +278,12 @@ class NoteEditFragment : Fragment() {
         renderPreview()
     }
 
-    /**
-     * 渲染 Markdown 预览
-     *
-     * 长文档优化策略：
-     * 1. 使用 MarkwonHelper 共享实例，避免重复创建
-     * 2. toMarkdown() 在 IO 线程执行（Markwon 内部处理）
-     * 3. 图片通过 Coil 异步加载，不阻塞文本渲染
-     * 4. ScrollView 硬件加速层保证滚动流畅
-     */
     private fun renderPreview() {
         val markdown = binding.editContent.text.toString()
         MarkwonHelper.renderAsync(binding.textViewPreview, markdown)
     }
+
+    // ─── 数据加载 ───
 
     private fun loadNoteData(noteId: Long) {
         viewLifecycleOwner.lifecycleScope.launch {

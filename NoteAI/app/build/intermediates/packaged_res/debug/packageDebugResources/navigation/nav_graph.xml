@@ -30,4 +30,9 @@
         android:name="com.noteai.app.ui.search.SearchFragment"
         android:label="@string/tab_search" />
 
+    <fragment
+        android:id="@+id/navigation_ai_settings"
+        android:name="com.noteai.app.ui.ai.AiSettingsFragment"
+        android:label="@string/ai_settings" />
+
 </navigation>

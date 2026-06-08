@@ -33,4 +33,29 @@
     <string name="note_deleted">笔记已删除</string>
     <string name="undo">撤销</string>
     <string name="image_save_failed">图片保存失败</string>
+
+    <!-- AI 功能 -->
+    <string name="apply">应用</string>
+    <string name="ai_assistant">AI 助手</string>
+    <string name="ai_summarize">生成摘要</string>
+    <string name="ai_polish">润色内容</string>
+    <string name="ai_generate_tags">生成标签</string>
+    <string name="ai_fix_errors">错别字纠错</string>
+    <string name="ai_settings">AI 设置</string>
+    <string name="ai_preparing">正在准备…</string>
+    <string name="ai_content_empty">笔记内容为空，无法执行 AI 操作</string>
+    <string name="ai_not_configured">AI 服务未配置，请先设置 API Key</string>
+    <string name="ai_suggested_tags">AI 建议标签：%s</string>
+    <string name="ai_tags_applied">已添加 %d 个 AI 标签</string>
+    <string name="ai_provider">服务商</string>
+    <string name="hint_api_key">API Key</string>
+    <string name="hint_base_url">Base URL</string>
+    <string name="hint_model_name">模型名称</string>
+    <string name="test_connection">测试连接</string>
+    <string name="ai_config_saved">配置已保存</string>
+    <string name="ai_config_incomplete">请填写完整的 API Key、Base URL 和模型名称</string>
+    <string name="ai_testing">正在测试连接…</string>
+    <string name="ai_test_success">连接成功！AI 服务可用</string>
+    <string name="ai_test_failed">连接失败</string>
+    <string name="ai_settings_help">支持所有 OpenAI 兼容 API：\n\n• DeepSeek：api.deepseek.com\n• 豆包/火山引擎：ark.cn-beijing.volces.com\n• Kimi：api.moonshot.cn\n• OpenAI：api.openai.com\n• 自部署：填写自定义 URL\n\n选择服务商后会自动填入 Base URL 和默认模型，也可手动修改。</string>
 </resources>

@@ -1998,9 +1998,28 @@
     <string name="abc_shareactionprovider_share_with_application">Share with <ns2:g example="Mail" id="application_name">%s</ns2:g></string>
     <string name="abc_toolbar_collapse_description">Collapse</string>
     <string name="add_note">新建笔记</string>
+    <string name="ai_assistant">AI 助手</string>
+    <string name="ai_config_incomplete">请填写完整的 API Key、Base URL 和模型名称</string>
+    <string name="ai_config_saved">配置已保存</string>
+    <string name="ai_content_empty">笔记内容为空，无法执行 AI 操作</string>
+    <string name="ai_fix_errors">错别字纠错</string>
+    <string name="ai_generate_tags">生成标签</string>
+    <string name="ai_not_configured">AI 服务未配置，请先设置 API Key</string>
+    <string name="ai_polish">润色内容</string>
+    <string name="ai_preparing">正在准备…</string>
+    <string name="ai_provider">服务商</string>
+    <string name="ai_settings">AI 设置</string>
+    <string name="ai_settings_help">支持所有 OpenAI 兼容 API：\n\n• DeepSeek：api.deepseek.com\n• 豆包/火山引擎：ark.cn-beijing.volces.com\n• Kimi：api.moonshot.cn\n• OpenAI：api.openai.com\n• 自部署：填写自定义 URL\n\n选择服务商后会自动填入 Base URL 和默认模型，也可手动修改。</string>
+    <string name="ai_suggested_tags">AI 建议标签：%s</string>
+    <string name="ai_summarize">生成摘要</string>
+    <string name="ai_tags_applied">已添加 %d 个 AI 标签</string>
+    <string name="ai_test_failed">连接失败</string>
+    <string name="ai_test_success">连接成功！AI 服务可用</string>
+    <string name="ai_testing">正在测试连接…</string>
     <string name="androidx_startup" translatable="false">androidx.startup</string>
     <string name="app_name">NoteAI</string>
     <string name="appbar_scrolling_view_behavior" translatable="false">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="apply">应用</string>
     <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string description="A description of an accessibility action to collapse the bottom sheet [CHAR LIMIT=NONE]" name="bottomsheet_action_collapse">Collapse the bottom sheet</string>
     <string description="A description of an accessibility action to expand the bottom sheet [CHAR LIMIT=NONE]" name="bottomsheet_action_expand">Expand the bottom sheet</string>
@@ -2039,8 +2058,11 @@
     <string name="fab_transformation_sheet_behavior" translatable="false">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
     <string name="fts_search_hint">输入关键词搜索笔记和标签</string>
     <string name="hide_bottom_view_on_scroll_behavior" translatable="false">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
+    <string name="hint_api_key">API Key</string>
+    <string name="hint_base_url">Base URL</string>
     <string name="hint_content">内容</string>
     <string name="hint_content_markdown">支持 Markdown 语法</string>
+    <string name="hint_model_name">模型名称</string>
     <string name="hint_tag_name">标签名称</string>
     <string name="hint_title">标题</string>
     <string description="Content description for an icon that appears in the title area of a dialog" name="icon_content_description">Dialog Icon</string>
@@ -2182,6 +2204,7 @@
     <string name="tab_search">搜索</string>
     <string name="tab_tags">标签</string>
     <string name="tags">标签</string>
+    <string name="test_connection">测试连接</string>
     <string name="undo">撤销</string>
     <style name="AlertDialog.AppCompat" parent="Base.AlertDialog.AppCompat"/>
     <style name="AlertDialog.AppCompat.Light" parent="Base.AlertDialog.AppCompat.Light"/>

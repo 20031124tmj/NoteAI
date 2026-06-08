@@ -6,13 +6,13 @@ plugins {
 
 android {
     namespace = "com.noteai.app"
-    compileSdk = 34
+    compileSdk = 35
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.noteai.app"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
     }
@@ -75,6 +75,12 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+    // OkHttp - HTTP 客户端
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
+    // Gson - JSON 解析
+    implementation("com.google.code.gson:gson:2.10.1")
 
     // Markwon - Markdown 渲染
     val markwonVersion = "4.6.2"

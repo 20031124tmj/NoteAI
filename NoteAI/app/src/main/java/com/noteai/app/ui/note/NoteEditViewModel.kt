@@ -1,6 +1,7 @@
 package com.noteai.app.ui.note
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.noteai.app.NoteAIApplication
@@ -95,6 +96,53 @@ class NoteEditViewModel(application: Application) : AndroidViewModel(application
             noteRepository.softDeleteNote(noteId)
             _isDeleting.value = false
             onComplete()
+        }
+    }
+
+    /**
+     * 将 AI 生成的标签应用到当前笔记
+     *
+     * 流程：解析逗号分隔标签 → 查找已有/创建新标签 → 关联到笔记
+     */
+    fun applyAiTags(tagsString: String, onComplete: (addedCount: Int) -> Unit) {
+        viewModelScope.launch {
+            val tagNames = tagsString.split(",")
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+
+            val addedIds = mutableSetOf<Long>()
+            for (name in tagNames) {
+                try {
+                    // 查找已有标签，不存在则创建
+                    val existing = tagRepository.getTagByName(name)
+                    val tagId = if (existing != null) {
+                        existing.id
+                    } else {
+                        tagRepository.createTag(name)
+                    }
+                    addedIds.add(tagId)
+                } catch (e: Exception) {
+                    Log.w("NoteEditVM", "Failed to create tag: $name", e)
+                }
+            }
+
+            // 合并到已选标签
+            val current = _selectedTagIds.value.toMutableSet()
+            current.addAll(addedIds)
+            _selectedTagIds.value = current
+
+            // 如果笔记已保存，立即写入数据库关联
+            if (editingNoteId != null) {
+                for (tagId in addedIds) {
+                    try {
+                        noteRepository.addTagToNote(editingNoteId!!, tagId)
+                    } catch (e: Exception) {
+                        Log.w("NoteEditVM", "Failed to link tag $tagId to note", e)
+                    }
+                }
+            }
+
+            onComplete(addedIds.size)
         }
     }
 }
